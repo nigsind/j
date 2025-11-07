@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Palindrome</title>
+</head>
+<body>
+<script type="text/javascript">
+function checkPalindrome(str) {
+    let j = str.length - 1;
+
+    for (let i = 0; i < str.length / 2; i++) {
+        if (str[i] !== str[j]) {
+            return false; // Not palindrome
+        }
+        j--;
+    }
+    return true; // Palindrome
+}
+
+const string = prompt("Enter a string:");
+if (string !== null && string.trim() !== "") {
+    const isPalindrome = checkPalindrome(string.toLowerCase());
+    if (isPalindrome) {
+        alert("It is a palindrome");
+        document.write("It is a palindrome");
+    } else {
+        alert("It is not a palindrome");
+        document.write("It is not a palindrome");
+    }
+} else {
+    document.write("No input provided!");
+}
+</script>
+</body>
+</html>

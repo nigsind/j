@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grouping in Regular Expressions</title>
+</head>
+<body>
+  <script>
+    document.write("Grouping in Regular Expressions <b></b><br><br>");
+    document.write("Optional Group:<br>");
+    let match = 'a'.match(/a(z)?(c)?/); // (abc)? → Optional (may or may not exist)
+
+    document.write(match.length, "<br>"); // 3 
+    document.write(match[0], "<br>"); // a (whole match) 
+    document.write(match[1], "<br>"); // undefined 
+    document.write(match[2], "<br>"); // undefined 
+    document.write("<br>");
+  </script>
+
+  <script>
+    document.write("Name Capturing Group:<br>");
+    let dateRegexp = /(?<year>[0-9]{4})-(?<month>[0-9]{2})-(?<day>[0-9]{2})/; // (?<name>abc) → It saves whatever it matched, so you can use it later.
+    let str = "2023-07-30";
+
+    let groups = str.match(dateRegexp).groups; // Extracts the named groups (year, month, day)
+
+    document.write(groups.year, "<br>"); // 2023 
+    document.write(groups.month, "<br>"); // 07 
+    document.write(groups.day, "<br>"); // 30 
+    document.write("<br>");
+  </script>
+
+  <script>
+    document.write("Non Capturing Group:<br>");
+    let str1 = "Gogogo John!";
+
+    let regexp = /(?:go)+ (\w+)/i; // (?:abc) → The group matches the text but does not save it.
+
+    let result = str1.match(regexp);
+
+    document.write(result[0], "<br>"); // Gogogo John
+    document.write(result[1], "<br>"); // John 
+    document.write(result.length, "<br>"); // 2 (no more items in the array)
+  </script>
+</body>
+</html>
